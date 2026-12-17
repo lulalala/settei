@@ -50,7 +50,7 @@ module Settei
         file_content = File.read(file_path)
         return if file_content.include?(text)
 
-        gsub_file(file_name, file_path, "require 'rails/all'", "require 'rails/all'\n\n#{text}")
+        gsub_file(file_name, file_path, /require (['"])rails\/all\1/) { |match| "#{match}\n\n#{text}" }
       end
 
       def update_gitignore
