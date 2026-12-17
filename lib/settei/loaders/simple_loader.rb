@@ -43,7 +43,7 @@ module Settei
           end
           file_path ||= "#{@dir}/default.yml"
 
-          @yaml = open(file_path).read
+          @yaml = File.read(file_path)
         end
 
         self
