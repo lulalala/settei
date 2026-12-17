@@ -13,7 +13,7 @@ module Settei
         default_params = dig(:hosts, server)
         params = default_params.merge(params)
 
-        url = ''
+        url = +''
         url << params[:protocol].clone << '://' if params[:protocol]
         url << params[:subdomain].clone << '.' if params[:subdomain]
         url << params[:domain]
